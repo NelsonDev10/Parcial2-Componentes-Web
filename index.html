@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéCards Market</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="https://www.paypal.com/sdk/js?client-id=AbqlhFh6ARffrSvUg6gTOgYYvW1xYS9ILKdHKO2fTI2WAAEAqKMmv8WAeAMnO3H1stZ76HnN7Cw6VdbG&currency=USD&intent=capture" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-orb orb-three"></div>
+
+  <header class="header">
+    <nav class="navbar">
+      <a href="#inicio" class="logo"><span>✨</span> PokéCards Market</a>
+      <div class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#compradas">Mis compras</a>
+        <a href="#inicio">Inicio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Tienda de cartas Pokémon TCG</p>
+        <h1>Compra cartas Pokémon reales, desde comunes hasta exclusivas.</h1>
+        <p class="hero-text">
+          Explora cartas coleccionables reales con imagen oficial, rareza, tipo, set y precio.
+          Desbloquea tus favoritas usando PayPal Sandbox.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Ver cartas</a>
+          <a href="#compradas" class="btn btn-secondary">Mis compras</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="floating-card">
+          <div class="shine"></div>
+          <img src="https://images.pokemontcg.io/base1/4_hires.png" alt="Charizard card">
+          <h3>Charizard Base Set</h3>
+          <p>Carta Pokémon TCG coleccionable</p>
+          <span class="badge">Carta Exclusiva</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones" class="stats section reveal">
+      <article><strong id="totalCards">0</strong><span>cartas cargadas</span></article>
+      <article><strong id="totalBought">0</strong><span>compradas</span></article>
+      <article><strong>PayPal</strong><span>Sandbox integrado</span></article>
+      <article><strong>TCG</strong><span>Cartas reales</span></article>
+    </section>
+
+    <section id="catalogo" class="section catalog-section">
+      <div class="section-title reveal">
+        <p class="eyebrow">Catálogo TCG</p>
+        <h2>Cartas Pokémon coleccionables</h2>
+        <p>Cartas comunes, raras, holográficas, ultra raras, secretas y exclusivas.</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <input id="searchInput" type="search" placeholder="Buscar carta por nombre..." />
+
+        <select id="typeFilter">
+          <option value="all">Todos los tipos</option>
+        </select>
+
+        <select id="sortSelect">
+          <option value="default">Orden normal</option>
+          <option value="priceAsc">Precio menor a mayor</option>
+          <option value="priceDesc">Precio mayor a menor</option>
+          <option value="nameAsc">Nombre A-Z</option>
+        </select>
+      </div>
+
+      <div id="loader" class="loader">
+        <div class="pokeball"></div>
+        <p>Cargando cartas Pokémon TCG...</p>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="compradas" class="section bought-section reveal">
+      <div class="section-title">
+        <p class="eyebrow">Historial visual</p>
+        <h2>Mis cartas compradas</h2>
+        <p>Tus cartas desbloqueadas aparecerán aquí después de cada compra.</p>
+      </div>
+
+      <div id="boughtList" class="bought-list empty-state">Aún no has comprado cartas.</div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">×</button>
+      <div id="modalBody"></div>
+      <div id="paypal-button-container" class="paypal-box"></div>
+      <button id="demoPaymentBtn" class="btn btn-primary full hidden">Simular pago exitoso</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <p>PokéCards Market © 2026 | Proyecto con Pokémon TCG API + PayPal Sandbox</p>
+  </footer>
+</body>
+</html>
